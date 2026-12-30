@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {verifyCertificate} from '../src/data/certificates.js';import news from '../src/data/news.js';import {existsSync} from 'node:fs';
+for(const [id,status] of [['001','Verified'],['002','Revoked'],['003','Expired']])test(status,()=>assert.equal(verifyCertificate(' ysse-2026-'+id+' ').certificate.status,status));
+test('empty',()=>assert.equal(verifyCertificate('  ').kind,'empty'));test('missing',()=>assert.equal(verifyCertificate('unknown').kind,'missing'));test('news',()=>{assert.equal(news.length,6);for(const n of news){assert.ok(n.content&&n.source&&n.date);assert.ok(existsSync(new URL('../public'+n.image,import.meta.url)));}});

@@ -1,0 +1,5 @@
+@import "tailwindcss";
+body { margin:0; font-family: system-ui,sans-serif; background:#f5f8f7; color:#18352e; }
+button { cursor:pointer; }
+:focus-visible { outline: 3px solid #0d9488; outline-offset:3px; }
+html { scroll-behavior:smooth; }

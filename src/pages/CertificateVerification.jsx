@@ -1,0 +1,5 @@
+import {useState} from 'react';
+import CertificateSearch from '../components/CertificateSearch';
+import VerificationResult from '../components/VerificationResult';
+import {verifyCertificate} from '../data/certificates';
+export default function CertificateVerification(){const [result,setResult]=useState(null);return <section id="verification" className="mx-auto max-w-4xl scroll-mt-6 px-4 py-12 sm:py-16"><div className="mb-8 text-center"><span className="text-sm font-bold uppercase tracking-widest text-emerald-700">Certificate services</span><h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">Verify your certificate</h1><p className="mt-4 text-slate-600">Search by certificate ID to view the record and its current status.</p></div><div className="rounded-3xl border border-emerald-100 bg-white p-5 shadow-sm sm:p-8"><CertificateSearch onSearch={id=>setResult(verifyCertificate(id))} onReset={()=>setResult(null)}/><VerificationResult result={result}/><p className="mt-6 border-t border-slate-200 pt-4 text-xs text-slate-500">Demonstration only. Not connected to YSSE's official certificate database.</p></div></section>}
